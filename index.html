@@ -61,8 +61,8 @@
       pointer-events: none;
       z-index: 9998;
       background:
-        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.34) 50%),
-        radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.65) 100%);
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.12) 50%),
+        radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.32) 100%);
       background-size: 100% 3px, 100% 100%;
     }
     .crt-scanbar {
@@ -1837,8 +1837,20 @@
           {/* MAIN CONTENT CONTAINER                                             */}
           {/* ================================================================== */}
           <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-10 space-y-16">
-            {/* FILTER & SEARCH BAR */}
-            <section className="space-y-4">
+            <section id="levels" className="space-y-4 scroll-mt-24">
+              <nav aria-label={lang === 'ru' ? 'Разделы архива' : 'Archive sections'} className="flex flex-wrap gap-x-4 gap-y-1 border-b border-term-border pb-2 text-sm">
+                {[
+                  ['levels', 'Уровни', 'Levels'],
+                  ['objects', 'Предметы', 'Objects'],
+                  ['entities', 'Сущности', 'Entities'],
+                  ['reports', 'Рапорты', 'Reports']
+                ].map(([id, ru, en]) => (
+                  <a key={id} href={`#${id}`} className="py-1 text-term-amber underline-offset-4 hover:underline focus-visible:underline">
+                    {lang === 'ru' ? ru : en}
+                  </a>
+                ))}
+              </nav>
+              {/* FILTER & SEARCH BAR */}
               <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -1875,8 +1887,9 @@
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={t.searchPlaceholder}
-                    className="w-full bg-term-panel border border-term-border focus:border-term-amber px-3 py-1.5 text-xs text-white placeholder-neutral-500 outline-none"
+                    aria-label={lang === 'ru' ? 'Поиск по уровням' : 'Search levels'}
+                    placeholder={lang === 'ru' ? 'Поиск по уровням…' : 'Search levels…'}
+                    className="w-full bg-term-panel border border-term-border focus:border-term-amber px-3 py-1.5 text-xs text-white placeholder-neutral-300 focus-visible:ring-1 focus-visible:ring-term-amber"
                   />
                   {searchQuery && (
                     <button
@@ -1932,11 +1945,11 @@
                             <h3 className="font-bold text-base text-white group-hover:text-term-amber transition">
                               {level.name}
                             </h3>
-                            <p className="mt-1.5 text-xs text-neutral-400 line-clamp-3 leading-relaxed">
+                            <p className="mt-1.5 text-sm text-neutral-300 line-clamp-3 leading-relaxed">
                               {level.shortDesc}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-term-border/60 flex items-center justify-between text-[11px] text-neutral-500">
+                          <div className="pt-2 border-t border-term-border/60 flex items-center justify-between text-xs text-neutral-300">
                             <span>ENTITIES: {level.entities.length}</span>
                             <span>EXITS: {level.exits.length}</span>
                           </div>
@@ -1951,7 +1964,7 @@
             {/* ================================================================ */}
             {/* ANOMALOUS OBJECTS & SUPPLIES SECTION                             */}
             {/* ================================================================ */}
-            <section className="space-y-4">
+            <section id="objects" className="space-y-4 scroll-mt-24">
               <div className="flex items-center justify-between border-b border-term-border pb-2">
                 <h2 className="text-sm sm:text-base font-bold text-term-amber tracking-wider uppercase">
                   // {t.objectsTitle} [{currentData.objects.length}]
@@ -1999,7 +2012,7 @@
             {/* ================================================================ */}
             {/* DOCUMENTED ENTITIES REGISTRY                                     */}
             {/* ================================================================ */}
-            <section className="space-y-4">
+            <section id="entities" className="space-y-4 scroll-mt-24">
               <div className="flex items-center justify-between border-b border-term-border pb-2">
                 <h2 className="text-sm sm:text-base font-bold text-term-amber tracking-wider uppercase">
                   // {t.entitiesTitle} [{currentData.entities.length}]
@@ -2042,7 +2055,7 @@
             {/* ================================================================ */}
             {/* CLASSIFIED M.E.G. INCIDENT LOGS (CLICK TO DECRYPT)               */}
             {/* ================================================================ */}
-            <section className="space-y-4">
+            <section id="reports" className="space-y-4 scroll-mt-24">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-term-border pb-2">
                 <h2 className="text-sm sm:text-base font-bold text-term-amber tracking-wider uppercase">
                   // {t.logsTitle}
@@ -2173,7 +2186,7 @@
                     <span className="text-xs font-bold px-2 py-0.5 bg-term-amber text-black">
                       {activeLevel.code}
                     </span>
-                    <span className="text-xs text-neutral-400 truncate">{activeLevel.classInfo}</span>
+                    <span className="text-xs text-neutral-400 truncate">{lang === 'ru' ? 'Класс выживания' : 'Survival class'} · {activeLevel.classInfo}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
@@ -2206,7 +2219,7 @@
                       {partyHijacked ? `${activeLevel.name} =) COME IN =)` : activeLevel.name}
                     </h2>
                     <span className={`px-2.5 py-1 text-xs font-bold border ${DANGER_META[activeLevel.danger]?.border} ${DANGER_META[activeLevel.danger]?.bg} ${DANGER_META[activeLevel.danger]?.text}`}>
-                      {partyHijacked ? '100% SAFE FOR HUMANS =)' : DANGER_META[activeLevel.danger]?.label[lang]}
+                      {partyHijacked ? '100% SAFE FOR HUMANS =)' : `${lang === 'ru' ? 'Категория архива' : 'Archive category'} · ${DANGER_META[activeLevel.danger]?.label[lang]}`}
                     </span>
                   </div>
                 </div>
