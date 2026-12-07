@@ -592,7 +592,7 @@
 
     function ArchiveImage({ src, fallbackCode, fallbackTitle, accent = '#f5be0b', className = '', objectPosition = 'center center', fitMode = 'cover' }) {
       const exts = ['.jpg', '.png', '.webp', '.jpeg'];
-      const baseWithoutExt = useMemo(() => src ? src.replace(/\.(jpg|jpeg|png|webp)$/i, '') : '', [src]);
+      const baseWithoutExt = useMemo(() => src ? src.replace(/\.(jpg|jpeg|png|webp)(?:[?#].*)?$/i, '') : '', [src]);
       const [attempt, setAttempt] = useState(0);
       const [useFallback, setUseFallback] = useState(!src);
 
@@ -878,7 +878,7 @@
         code: 'LEVEL FUN',
         danger: 'DEADLY',
         survivalRate: 1,
-        image: 'images/level-fun.jpg',
+        image: 'images/level-fun.jpg?v=fc2355f',
         entities: ['partygoer'],
         exits: ['level-0'],
         en: {
