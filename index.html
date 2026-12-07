@@ -80,6 +80,19 @@
       100% { top: 100vh; }
     }
 
+    .level-backdrop {
+      animation: level-backdrop-enter 240ms ease-out both;
+    }
+
+    @keyframes level-backdrop-enter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .level-backdrop { animation: none; }
+    }
+
     @keyframes brownoutFlicker {
       0% { filter: brightness(1) contrast(1); }
       12% { filter: brightness(0.15) contrast(1.6) sepia(0.5); }
@@ -2162,8 +2175,18 @@
           {activeLevel && (
             <div
               onClick={() => setActiveLevelId(null)}
-              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+              className="fixed inset-0 z-50 bg-black flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
             >
+              <div key={activeLevel.id} aria-hidden="true" className="level-backdrop pointer-events-none fixed inset-0">
+                <ArchiveImage
+                  src={activeLevel.image}
+                  fallbackCode={activeLevel.code}
+                  fallbackTitle={activeLevel.name}
+                  accent={DANGER_META[activeLevel.danger]?.color}
+                  className="w-full h-full"
+                />
+                <div className="absolute inset-0 bg-black/40" />
+              </div>
               <div
                 onClick={(e) => e.stopPropagation()}
                 className={`relative w-full max-w-3xl bg-term-panel border-2 transition-all overflow-hidden my-auto ${
@@ -2205,16 +2228,17 @@
                   </div>
                 </div>
 
-                <div className="relative h-60 sm:h-80 bg-black border-b border-term-border">
-                  <ArchiveImage
-                    src={activeLevel.image}
-                    fallbackCode={activeLevel.code}
-                    fallbackTitle={activeLevel.name}
-                    accent={DANGER_META[activeLevel.danger]?.color}
-                    className="w-full h-full"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-term-panel via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
+                <div className="relative bg-term-panel border-b border-term-border">
+                  <div className="relative h-40 sm:h-52 lg:hidden">
+                    <ArchiveImage
+                      src={activeLevel.image}
+                      fallbackCode={activeLevel.code}
+                      fallbackTitle={activeLevel.name}
+                      accent={DANGER_META[activeLevel.danger]?.color}
+                      className="w-full h-full"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                     <h2 className={`text-xl sm:text-2xl font-bold ${partyHijacked ? 'text-yellow-300 glow-red' : 'text-white'}`}>
                       {partyHijacked ? `${activeLevel.name} =) COME IN =)` : activeLevel.name}
                     </h2>
